@@ -26,6 +26,7 @@
             </div>
             <div class="header-status">
                 <a id="admin-link" href="/admin" style="margin-right: 1rem; color: #3b82f6; text-decoration: none; padding: 0.5rem 1rem; border: 1px solid #3b82f6; border-radius: 6px; transition: all 0.3s ease;" onmouseover="this.style.background='rgba(59, 130, 246, 0.1)'" onmouseout="this.style.background='transparent'">🔐 Admin</a>
+                <button id="logout-btn" style="margin-right: 1rem; display:none; padding:0.4rem 0.8rem; border-radius:6px; border:1px solid #ef4444; background:transparent; color:#ef4444; cursor:pointer;">Log out</button>
                 <span class="live-dot"></span>
                 <span id="last-updated">Loading...</span>
             </div>
@@ -142,15 +143,30 @@
     </footer>
 
     <script>
-        // Hide Admin link when admin is already logged in (cookie present)
+        // Show logout when admin cookie exists; clear cookie and redirect to admin login
         (function(){
             function getCookie(name){
                 const v = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
                 return v ? v.pop() : '';
             }
-            if(getCookie('admin_token')){
-                const el = document.getElementById('admin-link');
-                if(el) el.style.display = 'none';
+            function clearCookie(name){
+                document.cookie = name + '=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
+            }
+
+            const token = getCookie('admin_token');
+            const adminLink = document.getElementById('admin-link');
+            const logoutBtn = document.getElementById('logout-btn');
+
+            if(token){
+                if(adminLink) adminLink.style.display = 'none';
+                if(logoutBtn){
+                    logoutBtn.style.display = 'inline-block';
+                    logoutBtn.addEventListener('click', function(){
+                        clearCookie('admin_token');
+                        // Redirect to admin login page
+                        window.location.href = '/admin';
+                    });
+                }
             }
         })();
     </script>

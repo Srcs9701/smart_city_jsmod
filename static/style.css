@@ -431,6 +431,39 @@ td:first-child {
     font-weight: 600;
 }
 
+/* ─── Pagination / Buttons used by script.js ───────────────── */
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.pagination-btn {
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    background: rgba(30, 41, 59, 0.5);
+    color: #e2e8f0;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.pagination-btn--large {
+    padding: 0.5rem 1rem;
+}
+
+.pagination-btn--active {
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+    font-weight: 600;
+}
+
+.pagination-dots {
+    padding: 0.5rem;
+    color: var(--text-secondary);
+}
+
 /* ─── Footer ────────────────────────────────────────────────── */
 footer {
     text-align: center;
